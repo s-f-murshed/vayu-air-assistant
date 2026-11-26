@@ -49,10 +49,14 @@ export async function searchLocations(query: string): Promise<GeocodingResult[]>
     trimmed
   )}&count=5&language=en&format=json`;
 
-  const response = await fetch(url);
-  if (!response.ok) return [];
-  const data = (await response.json()) as { results?: GeocodingResult[] };
-  return data.results ?? [];
+  try {
+    const response = await fetch(url);
+    if (!response.ok) return [];
+    const data = (await response.json()) as { results?: GeocodingResult[] };
+    return data.results ?? [];
+  } catch {
+    return [];
+  }
 }
 
 function classifyInversion(

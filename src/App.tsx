@@ -29,6 +29,18 @@ import { ForecastView } from './components/ForecastView';
 import { ProfileView } from './components/ProfileView';
 
 const STORAGE_KEY = 'vayu_household_profile_v1';
+const CUSTOM_LOCATIONS_KEY = 'vayu_custom_locations_v1';
+
+function loadCustomLocations(): NeighborhoodProfile[] {
+  try {
+    const raw = localStorage.getItem(CUSTOM_LOCATIONS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as NeighborhoodProfile[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 function loadHousehold(): HouseholdProfile {
   try {
@@ -54,7 +66,7 @@ export const App: React.FC = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [household, setHousehold] = useState<HouseholdProfile>(loadHousehold);
   const [selectedNeighborhoodId, setSelectedNeighborhoodId] = useState<string>('hauz-khas');
-  const [customLocations, setCustomLocations] = useState<NeighborhoodProfile[]>([]);
+  const [customLocations, setCustomLocations] = useState<NeighborhoodProfile[]>(loadCustomLocations);
   const [liveOverrides, setLiveOverrides] = useState<Record<string, NeighborhoodProfile>>({});
   const [refreshOffset, setRefreshOffset] = useState<number>(0);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
@@ -172,7 +184,13 @@ export const App: React.FC = () => {
 
     setCustomLocations((prev) => {
       const exists = prev.some((p) => p.id === id);
-      return exists ? prev : [...prev, newLoc];
+      const next = exists ? prev : [...prev, newLoc];
+      try {
+        localStorage.setItem(CUSTOM_LOCATIONS_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage quota errors
+      }
+      return next;
     });
     setSelectedNeighborhoodId(id);
     setActiveTab('dashboard');
@@ -230,6 +248,7 @@ export const App: React.FC = () => {
             neighborhoods={neighborhoods}
             selectedNeighborhoodId={selectedNeighborhoodId}
             onSelectNeighborhood={setSelectedNeighborhoodId}
+            onAddLocation={handleAddLocation}
             onRefresh={handleRefresh}
             isRefreshing={isRefreshing}
             lastUpdated={lastUpdated}

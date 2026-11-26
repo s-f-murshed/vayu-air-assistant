@@ -94,6 +94,44 @@ function buildHourlySeries(
   });
 }
 
+function buildBaselineForecast(
+  basePeak: number,
+  baseWind: number,
+  tips: string[]
+): NeighborhoodProfile['forecast7Day'] {
+  const days = [
+    { day: 'Thu', date: 'Nov 26', mult: 1.0, windDelta: 0 },
+    { day: 'Fri', date: 'Nov 27', mult: 1.08, windDelta: -1 },
+    { day: 'Sat', date: 'Nov 28', mult: 0.92, windDelta: 2 },
+    { day: 'Sun', date: 'Nov 29', mult: 0.78, windDelta: 5 },
+    { day: 'Mon', date: 'Nov 30', mult: 0.72, windDelta: 6 },
+    { day: 'Tue', date: 'Dec 01', mult: 0.88, windDelta: 1 },
+    { day: 'Wed', date: 'Dec 02', mult: 0.96, windDelta: 0 },
+  ];
+
+  return days.map((d, idx) => {
+    const peakAqi = Math.max(38, Math.round(basePeak * d.mult));
+    const lowAqi = Math.max(22, Math.round(peakAqi * 0.64));
+    const pm25Avg = Math.max(12, Math.round(peakAqi * 0.39));
+    const windKmh = Math.max(3, baseWind + d.windDelta);
+    const inversionRisk =
+      peakAqi >= 200 ? 'Severe' : peakAqi >= 140 ? 'High' : peakAqi >= 90 ? 'Moderate' : 'Low';
+    return {
+      id: `d${idx + 1}`,
+      day: d.day,
+      date: d.date,
+      peakAqi,
+      lowAqi,
+      pm25Avg,
+      windKmh,
+      inversionRisk,
+      bestWindow: windKmh >= 10 ? '11:30 - 16:30' : '13:30 - 15:30',
+      condition: windKmh <= 5 ? 'Calm winter haze' : peakAqi <= 95 ? 'Partly clear' : 'Cool haze',
+      sustainableTip: tips[idx % tips.length],
+    };
+  });
+}
+
 export const DEFAULT_HOUSEHOLD: HouseholdProfile = {
   householdName: 'Block C Apartment',
   members: ['Two adults', 'Child (8 yrs)', 'Grandparent (68 yrs)'],
@@ -564,6 +602,106 @@ export function createNeighborhoods(household: HouseholdProfile): NeighborhoodPr
           sustainableTip: 'Run purifier 30 min before bedtime in bedrooms',
         },
       ],
+    },
+    {
+      id: 'bandra-west',
+      name: 'Bandra West',
+      city: 'Mumbai',
+      latitude: 19.0596,
+      longitude: 72.8295,
+      stationName: 'Pali Hill Coastal Node',
+      dataSource: 'baseline',
+      currentAqi: 108,
+      aqiDelta1h: -4,
+      pm25: 38,
+      pm10: 82,
+      no2: 34,
+      tempC: 24,
+      humidityPct: 71,
+      windKmh: 12,
+      inversionNote: 'Morning land breeze traps road exhaust before afternoon sea breeze clears haze',
+      safeWindowLabel: '12:30 - 17:00',
+      hourlyTrend: buildHourlySeries(108, household),
+      forecast7Day: buildBaselineForecast(116, 11, [
+        'Use Western Line local or cycle along quiet Pali lanes',
+        'Open sea-facing windows only after midday breeze begins',
+        'Run kitchen exhaust on medium during evening cooking',
+      ]),
+    },
+    {
+      id: 'anand-vihar',
+      name: 'Anand Vihar',
+      city: 'New Delhi',
+      latitude: 28.6469,
+      longitude: 77.3164,
+      stationName: 'ISBT East Corridor Monitor',
+      dataSource: 'baseline',
+      currentAqi: 242,
+      aqiDelta1h: 22,
+      pm25: 138,
+      pm10: 248,
+      no2: 68,
+      tempC: 10,
+      humidityPct: 81,
+      windKmh: 4,
+      inversionNote: 'Severe winter inversion near freight and bus corridor trapping PM2.5 below 220 m',
+      safeWindowLabel: '14:00 - 15:00',
+      hourlyTrend: buildHourlySeries(242, household),
+      forecast7Day: buildBaselineForecast(248, 4, [
+        'Use Blue or Pink Line Metro and fitted N95 outdoors',
+        'Run HEPA on high in sleeping rooms and seal balcony gaps',
+        'Switch to electric kettle and covered pressure cooking',
+      ]),
+    },
+    {
+      id: 'gulberg-lahore',
+      name: 'Gulberg III',
+      city: 'Lahore',
+      latitude: 31.5102,
+      longitude: 74.3441,
+      stationName: 'Liberty Urban Air Node',
+      dataSource: 'baseline',
+      currentAqi: 214,
+      aqiDelta1h: 15,
+      pm25: 118,
+      pm10: 196,
+      no2: 56,
+      tempC: 12,
+      humidityPct: 78,
+      windKmh: 4,
+      inversionNote: 'Dense winter fog mixing with regional biomass and traffic particulate',
+      safeWindowLabel: '13:45 - 15:15',
+      hourlyTrend: buildHourlySeries(214, household),
+      forecast7Day: buildBaselineForecast(220, 4, [
+        'Keep children indoors during morning fog and run bedroom HEPA',
+        'Avoid unvented space heating and consolidate afternoon errands',
+        'Wet-wipe sills and entry floors instead of dry sweeping',
+      ]),
+    },
+    {
+      id: 'chaoyang-beijing',
+      name: 'Chaoyang',
+      city: 'Beijing',
+      latitude: 39.9219,
+      longitude: 116.4435,
+      stationName: 'East 3rd Ring Station',
+      dataSource: 'baseline',
+      currentAqi: 88,
+      aqiDelta1h: -12,
+      pm25: 29,
+      pm10: 62,
+      no2: 31,
+      tempC: 2,
+      humidityPct: 48,
+      windKmh: 14,
+      inversionNote: 'Dry northwest wind dispersing morning heating emissions across the basin',
+      safeWindowLabel: '11:00 - 16:30',
+      hourlyTrend: buildHourlySeries(88, household),
+      forecast7Day: buildBaselineForecast(98, 13, [
+        'Subway commute and 15-min midday purge ventilation work well today',
+        'Keep indoor humidity balanced near 45% without combustion',
+        'Check weatherstripping before next calm cold front arrives',
+      ]),
     },
   ];
 }

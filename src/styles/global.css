@@ -348,6 +348,22 @@ button {
   border-color: var(--border-strong);
 }
 
+.location-search-wrap {
+  position: relative;
+}
+
+.location-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 300px;
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  z-index: 40;
+}
+
 .btn {
   height: 36px;
   padding: 0 var(--space-4);
