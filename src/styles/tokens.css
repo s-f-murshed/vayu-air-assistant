@@ -1,0 +1,56 @@
+:root {
+  /* Neutral ramp — Graphite tinted warm */
+  --bg-deepest: #0f0f10;
+  --bg-page: #141415;
+  --bg-card: #19191b;
+  --bg-raised: #232325;
+  --border-hairline: rgba(237, 237, 237, 0.08);
+  --border-strong: rgba(237, 237, 237, 0.14);
+
+  /* Text roles */
+  --text-primary: #ededed;
+  --text-secondary: #a1a1a6;
+  --text-muted: #85858b;
+  --text-on-accent: #0f0f10;
+
+  /* Accent — Amber (streetlight / heater glow) */
+  --accent: #e8a03d;
+  --accent-muted: rgba(232, 160, 61, 0.14);
+
+  /* Semantic AQI colors */
+  --aqi-good: #4cc38a;
+  --aqi-moderate: #e8a03d;
+  --aqi-unhealthy: #f08040;
+  --aqi-very-unhealthy: #e5484d;
+  --aqi-hazardous: #9b3cdd;
+
+  /* Typography */
+  --font-sans: 'Geist Sans', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii */
+  --radius-control: 8px;
+  --radius-card: 14px;
+  --radius-panel: 18px;
+  --radius-pill: 9999px;
+
+  /* Spacing (4px baseline grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Layout */
+  --sidebar-width: 260px;
+  --content-max-width: 1520px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 120ms;
+  --duration-normal: 180ms;
+  --duration-slow: 300ms;
+}
