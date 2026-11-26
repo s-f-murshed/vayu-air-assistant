@@ -78,8 +78,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <Wind size={18} strokeWidth={1.5} />
           </div>
           <div>
-            <div className="sidebar-brand-name">Vayu</div>
-            <div className="sidebar-brand-sub">Winter Air Assistant</div>
+            <div className="sidebar-brand-name">Vayu Air Assistant</div>
+            <div className="sidebar-brand-sub">Winter Smog Guidance</div>
           </div>
           <button
             type="button"

@@ -1,8 +1,8 @@
-# Vayu — Urban Air Quality Assistant
+# Vayu Air Assistant
 
 A calm, location- and household-aware GenAI assistant built for **PromptWars: Virtual** (Google for Developers & Hack2skill) to help families navigate severe winter smog with low-emission routines, indoor air quality controls, and sustainable alternatives backed by clear impact estimates.
 
-## Why Vayu
+## Why Vayu Air Assistant
 
 Winter smog events combine shallow atmospheric inversions with morning traffic, residential heating, and indoor cooking spikes. Rather than showing generic AQI numbers, Vayu translates outdoor station telemetry into household-specific actions:
 

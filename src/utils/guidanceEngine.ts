@@ -179,7 +179,7 @@ export async function generateGuidanceReply(
 
   const indoorPm = computeIndoorPm25(neighborhood.pm25, household);
   const systemInstruction = [
-    'You are Vayu, a calm, exact, warm urban air quality assistant for families navigating winter smog.',
+    'You are Vayu Air Assistant, a calm, exact, warm urban air quality assistant for families navigating winter smog.',
     'Do not use exclamation marks, emojis, or hype.',
     `Location: ${neighborhood.name}, ${neighborhood.city} (${neighborhood.stationName}).`,
     `Current readings: AQI ${neighborhood.currentAqi} (${getAqiCategory(neighborhood.currentAqi)}), PM2.5 ${neighborhood.pm25} µg/m³, PM10 ${neighborhood.pm10} µg/m³, NO2 ${neighborhood.no2} ppb, wind ${neighborhood.windKmh} km/h, temp ${neighborhood.tempC} C.`,

@@ -77,8 +77,8 @@ export const AssistantView: React.FC<AssistantViewProps> = ({
                     {msg.role === 'user'
                       ? household.householdName
                       : msg.source === 'gemini'
-                      ? 'Vayu · Gemini Live'
-                      : 'Vayu · Local Model'}
+                      ? 'Vayu Air Assistant · Gemini Live'
+                      : 'Vayu Air Assistant · Local Model'}
                   </span>
                   <span className="mono">{msg.timestamp}</span>
                 </div>
@@ -115,7 +115,7 @@ export const AssistantView: React.FC<AssistantViewProps> = ({
             {isThinking && (
               <article className="chat-msg chat-msg-assistant">
                 <div className="chat-msg-role">
-                  <span>Vayu</span>
+                  <span>Vayu Air Assistant</span>
                   <span className="mono">Calculating</span>
                 </div>
                 <div className="chat-msg-text" style={{ color: 'var(--text-secondary)' }}>
